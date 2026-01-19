@@ -7,9 +7,13 @@ nitrogen --restore &
 xscreensaver --no-splash &
 
 # Enable touchpad tap to click
-xinput set-prop "SynPS/2 Synaptics TouchPad" 300 1 &
-xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Tapping Enabled" 1 &
-xinput set-prop "SynPS/2 Synaptics TouchPad" 324 0.5 &
+# xinput set-prop "SynPS/2 Synaptics TouchPad" 300 1 &
+# xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Tapping Enabled" 1 &
+# xinput set-prop "SynPS/2 Synaptics TouchPad" 324 0.5 &
+#xinput set-prop "Synaptics TM3276-022" 300 1 &
+xinput set-prop "Synaptics TM3276-022" "libinput Tapping Enabled" 1 &
+xinput set-prop "Synaptics TM3276-022" 324 0.5 &
+
 
 # Bluetooth manager
 blueman-applet &

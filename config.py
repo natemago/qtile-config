@@ -91,7 +91,8 @@ keys = [
     Key([mod, ctrl], "q", lazy.shutdown()),
     Key([mod], "w", lazy.window.kill()),
     # Key([ctrl, alt], "l", lazy.spawn("i3lock --color 000000")),
-    Key([ctrl, alt], "l", lazy.spawn("xscreensaver-command -lock")),
+    # Key([ctrl, alt], "l", lazy.spawn("xscreensaver-command -lock")),
+    Key([ctrl, alt], "l", lazy.spawn("i3lock -i /home/pavle/screensaver-images/oh-no.png")),
     Key([mod, ctrl], "s", lazy.spawn("mons -s")),
     Key([mod, ctrl], "p", lazy.spawn("mons -o")),
 
@@ -190,21 +191,6 @@ screens = [
                     this_current_screen_border=palette.primary,
                     margin_y=2,
                 ),
-                # widget.TaskList(
-                #     background=palette.background,
-                #     highlight_method='block',
-                #     border=darken(palette.primary, 0.4),
-                #     foreground=lighten(palette.foreground, 0.5),
-                #     borderwidth=0,
-                #     max_title_width=200,
-                #     rounded=False,
-                #     urgent_alert_method='block',
-                #     urgent_border=palette.danger,
-                #     #padding_y=0,
-                #     margin_y=0,
-                #     icon_size=14,
-                #     font='monospace',
-                # ),
                 widget.WindowTabs(
                     background=palette.background,
                     foreground=lighten(palette.foreground, 0.5),
@@ -221,11 +207,6 @@ screens = [
                     background=palette.background,
                     foreground=darken(palette.background, 0.5),
                 ),
-                widget.CurrentLayoutIcon(
-                    background=darken(palette.background, 0.5),
-                    scale=0.6,
-                    font='monospace',
-                ),
                 widget.CurrentLayout(
                     background=darken(palette.background, 0.5),
                     font='monospace',
@@ -236,8 +217,18 @@ screens = [
                     charge_char='⇧',
                     discharge_char='⇩',
                     empty_char='☠',
+                    battery='BAT0',
                     background=darken(palette.background, 0.5),
                 ),
+                widget.Battery(
+                    fmt='[{}]',
+                    format='⚡ {percent:2.0%} {char}',
+                    charge_char='⇧',
+                    discharge_char='⇩',
+                    empty_char='☠',
+                    battery='BAT1',
+                    background=darken(palette.background, 0.5),
+                ), 
                 widget.Backlight(
                     backlight_name='intel_backlight',
                     change_command='brightnessctl s {0}%',
@@ -250,7 +241,6 @@ screens = [
                     background=darken(palette.background, 0.5),
                     font='monospace bold',
                 ),
-                #widget.KeyboardLayout(
                 keyboardLayoutWidget,
                 widget.Clock(
                     format='[ %Y-%m-%d %a %I:%M:%S %p ]',
